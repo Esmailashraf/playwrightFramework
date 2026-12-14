@@ -1,7 +1,7 @@
 
 import { test } from '@playwright/test';
 import {poManagerPage} from '../pages/poManager';
-import userLoginData from '../../testData/userLogin.json' ;
+import userLoginData from '../../../testData/userLogin.json' ;
 let poManager: poManagerPage;
 
 test.describe('Login Tests', () => {
