@@ -1,25 +1,24 @@
 
 import { test } from '@playwright/test';
-import { LoginPage } from '../pages/login';
-import { HomePage } from '../pages/home';
+import {poManagerPage} from '../pages/poManager';
+import userLoginData from '../../testData/userLogin.json' ;
+let poManager: poManagerPage;
 
 test.describe('Login Tests', () => {
-
-    let loginPage: LoginPage;
-    let homePage: HomePage;
+    let parsedData= JSON.parse(JSON.stringify(userLoginData));
     let expectedUrl: string = 'https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index';
 
     test.beforeEach(async ({ page }) => {
-        loginPage = new LoginPage(page);
-        homePage = new HomePage(page);
-        await loginPage.goto();
+        poManager = new poManagerPage(page);
+       
+        await poManager.getLoginPage().goto();
     });
 
     test('TC_LOGIN_001 - Successful login with valid credentials', async () => {
 
-        await loginPage.login('Admin', 'admin123');
+        await poManager.getLoginPage().login(parsedData.username, parsedData.password);
 
-        await homePage.assertUrl(expectedUrl);
+        await poManager.getHomePage().assertUrl(expectedUrl);
 
     });
 
